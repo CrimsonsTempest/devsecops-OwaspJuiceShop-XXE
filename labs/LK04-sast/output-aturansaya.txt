@@ -1,0 +1,23 @@
+| ID | Aturan | Lokasi | Severity | OWASP | TP/FP | Alasan |
+|---|---|---|---|---|---|---|
+| SAST-01 | `deteksi-raw-query-sequelize` | `data/static/codefixes/dbSchemaChallenge_1.ts:6` | WARNING | A03:2021 |  |  |
+| SAST-02 | `deteksi-raw-query-sequelize` | `data/static/codefixes/dbSchemaChallenge_2_correct.ts:5` | WARNING | A03:2021 |  |  |
+| SAST-03 | `deteksi-raw-query-sequelize` | `data/static/codefixes/dbSchemaChallenge_3.ts:12` | WARNING | A03:2021 |  |  |
+| SAST-04 | `deteksi-raw-query-sequelize` | `data/static/codefixes/unionSqlInjectionChallenge_1.ts:7` | WARNING | A03:2021 |  |  |
+| SAST-05 | `deteksi-raw-query-sequelize` | `data/static/codefixes/unionSqlInjectionChallenge_2_correct.ts:5` | WARNING | A03:2021 |  |  |
+| SAST-06 | `deteksi-raw-query-sequelize` | `data/static/codefixes/unionSqlInjectionChallenge_3.ts:11` | WARNING | A03:2021 |  |  |
+| SAST-07 | `deteksi-raw-query-sequelize` | `frontend/src/app/chatbot/chat-conversation/chat-conversation.component.spec.ts:196` | WARNING | A03:2021 |  |  |
+| SAST-08 | `deteksi-raw-query-sequelize` | `frontend/src/app/chatbot/chat-conversation/chat-conversation.component.spec.ts:211` | WARNING | A03:2021 |  |  |
+| SAST-09 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:99` | WARNING | A03:2021 |  |  |
+| SAST-10 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:101` | WARNING | A03:2021 |  |  |
+| SAST-11 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:113` | WARNING | A03:2021 |  |  |
+| SAST-12 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:115` | WARNING | A03:2021 |  |  |
+| SAST-13 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:137` | WARNING | A03:2021 |  |  |
+| SAST-14 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:139` | WARNING | A03:2021 |  |  |
+| SAST-15 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:151` | WARNING | A03:2021 |  |  |
+| SAST-16 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:153` | WARNING | A03:2021 |  |  |
+| SAST-17 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:165` | WARNING | A03:2021 |  |  |
+| SAST-18 | `deteksi-raw-query-sequelize` | `frontend/src/app/product-details/product-details.component.spec.ts:178` | WARNING | A03:2021 |  |  |
+| SAST-19 | `deteksi-raw-query-sequelize` | `routes/login.ts:34` | WARNING | A03:2021 |  |  |
+| SAST-20 | `deteksi-raw-query-sequelize` | `routes/search.ts:23` | WARNING | A03:2021 |  |  |
+| SAST-21 | `deteksi-raw-query-sequelize` | `routes/search.ts:47` | WARNING | A03:2021 |  |  |

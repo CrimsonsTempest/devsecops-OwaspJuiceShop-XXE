@@ -1,0 +1,45 @@
+| ID | Aturan | Lokasi | Severity | OWASP | TP/FP | Alasan |
+|---|---|---|---|---|---|---|
+| SAST-01 | `github-actions-mutable-action-tag` | `.github/workflows/ci.yml:188` | WARNING | A08:2021 |  TP | Action pakai mutable tag @v2 (coverallsapp) yg bisa di-repoint owner; pin ke SHA + komentar versi. |
+| SAST-02 | `gha-curl-pipe-shell` | `.github/workflows/ci.yml:359` | ERROR | A03:2021 |  TP | Pola curl|sh tanpa checksum/signature ke Heroku CLI; server/CDN di-hijack = RCE di runner. |
+| SAST-03 | `github-actions-mutable-action-tag` | `.github/workflows/codeql-analysis.yml:23` | WARNING | A08:2021 |  TP | uses github/codeql-action/init@v3 pakai mutable tag; pin ke SHA. |
+| SAST-04 | `github-actions-mutable-action-tag` | `.github/workflows/codeql-analysis.yml:34` | WARNING | A08:2021 |  TP | uses github/codeql-action/autobuild@v3 pakai mutable tag; pin ke SHA. |
+| SAST-05 | `github-actions-mutable-action-tag` | `.github/workflows/codeql-analysis.yml:36` | WARNING | A08:2021 |  TP | uses github/codeql-action/analyze@v3 pakai mutable tag; pin ke SHA. |
+| SAST-06 | `github-actions-mutable-action-tag` | `.github/workflows/image_actions.yml:30` | WARNING | A08:2021 |  TP | uses actions/checkout@v6 pakai mutable major tag; pin ke SHA. |
+| SAST-07 | `github-actions-mutable-action-tag` | `.github/workflows/image_actions.yml:33` | WARNING | A08:2021 |  TP | uses calibreapp/image-actions@main pakai branch main; paling berisiko di-repoint, pin ke SHA. |
+| SAST-08 | `github-actions-mutable-action-tag` | `.github/workflows/image_actions.yml:42` | WARNING | A08:2021 |  TP | uses peter-evans/create-pull-request@v8 pakai mutable major tag; pin ke SHA. |
+| SAST-09 | `run-shell-injection` | `.github/workflows/update-challenges-ebook.yml:22` | ERROR | A03:2021 |  TP | ${{ github.ref_name }} masuk ke run: (wget URL); pola shell-injection valid, pindah ke env:. |
+| SAST-10 | `run-shell-injection` | `.github/workflows/update-challenges-www-legacy.yml:27` | ERROR | A03:2021 |  TP | ${{ github.ref_name }} masuk ke run: if DEST_FILE (update-challenges-www-legacy:27); pola valid meski trigger terbatas. |
+| SAST-11 | `run-shell-injection` | `.github/workflows/update-challenges-www-legacy.yml:36` | ERROR | A03:2021 |  TP | ${{ github.ref_name }} masuk ke run: snippets/echo (www-legacy:36); pola valid, pindah ke env:. |
+| SAST-12 | `run-shell-injection` | `.github/workflows/update-challenges-www.yml:27` | ERROR | A03:2021 |  TP | ${{ github.ref_name }} masuk ke run: if DEST_FILE (www:27); pola valid meski trigger terbatas. |
+| SAST-13 | `run-shell-injection` | `.github/workflows/update-challenges-www.yml:36` | ERROR | A03:2021 |  TP | ${{ github.ref_name }} masuk ke run: snippets/echo (www:36); pola valid, pindah ke env:. |
+| SAST-14 | `npm-missing-minimum-release-age` | `.npmrc:1` | MEDIUM | A08:2021 |  FP | Aturan salah sasaran: file hanya berisi package-lock=false, tak ada install paket/registry. |
+| SAST-15 | `express-sequelize-injection` | `data/static/codefixes/dbSchemaChallenge_1.ts:5` | ERROR | A03:2021 |  FP | Bukan kode asli yang dieksekusi server. Ini hanyalah teks soal kuis di UI website yang menampilkan contoh kode rentan untuk dicari perbaikannya (fixes). |
+| SAST-16 | `express-sequelize-injection` | `data/static/codefixes/dbSchemaChallenge_3.ts:11` | ERROR | A03:2021 |  FP | Sama seperti SAST-15, sekadar teks soal kuis UI untuk menampilkan contoh kode rentan, bukan kode backend asli. |
+| SAST-17 | `aws-subnet-has-public-ip-address` | `data/static/codefixes/iacLeakedKeyChallenge_1.tf:17` | WARNING | A01:2021 |  FP |Bukan konfigurasi infrastruktur asli yang di-deploy. Ini hanyalah teks soal kuis di UI website yang menampilkan contoh Terraform rentan untuk dicari perbaikannya (fixes). |
+| SAST-18 | `insecure-load-balancer-tls-version` | `data/static/codefixes/iacLeakedKeyChallenge_1.tf:159` | WARNING | A02:2021 |  FP | Sama seperti SAST-17, sekadar teks soal kuis UI untuk menampilkan contoh konfigurasi rentan, bukan infrastruktur asli. |
+| SAST-19 | `aws-subnet-has-public-ip-address` | `data/static/codefixes/iacLeakedKeyChallenge_2.tf:17` | WARNING | A01:2021 |  FP | Sama seperti SAST-17, sekadar teks soal kuis UI untuk menampilkan contoh konfigurasi rentan, bukan infrastruktur asli. |
+| SAST-20 | `insecure-load-balancer-tls-version` | `data/static/codefixes/iacLeakedKeyChallenge_2.tf:159` | WARNING | A02:2021 |  FP | Sama seperti SAST-17, sekadar teks soal kuis UI untuk menampilkan contoh konfigurasi rentan, bukan infrastruktur asli. |
+| SAST-21 | `aws-subnet-has-public-ip-address` | `data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf:17` | WARNING | A01:2021 |  FP | Sama seperti SAST-17, sekadar teks soal kuis UI untuk menampilkan contoh konfigurasi rentan, bukan infrastruktur asli. |
+| SAST-22 | `insecure-load-balancer-tls-version` | `data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf:159` | WARNING | A02:2021 |  FP | Sama seperti SAST-17, sekadar teks soal kuis UI untuk menampilkan contoh konfigurasi rentan, bukan infrastruktur asli. |
+| SAST-23 | `express-sequelize-injection` | `data/static/codefixes/unionSqlInjectionChallenge_1.ts:6` | ERROR | A03:2021 |  FP | Sama seperti SAST-15, sekadar teks soal kuis UI untuk menampilkan contoh kode rentan, bukan kode backend asli. |
+| SAST-24 | `express-sequelize-injection` | `data/static/codefixes/unionSqlInjectionChallenge_3.ts:10` | ERROR | A03:2021 |  FP | Sama seperti SAST-15, sekadar teks soal kuis UI untuk menampilkan contoh kode rentan, bukan kode backend asli. |
+| SAST-25 | `npm-missing-minimum-release-age` | `frontend/.npmrc:1` | MEDIUM | A08:2021 |  FP | Sama spt SAST-14: frontend/.npmrc hanya berisi package-lock=false, bukan risiko supply-chain. |
+| SAST-26 | `aws-subnet-has-public-ip-address` | `infrastructure/terraform/networking.tf:18` | WARNING | A01:2021 |  TP | map_public_ip_on_launch=true di infrastructure/terraform; subnet publik by-design tapi tetap dicatat. |
+| SAST-27 | `insecure-load-balancer-tls-version` | `infrastructure/terraform/networking.tf:160` | WARNING | A02:2021 |  TP | Listener HTTP + private_key RSA hardcoded di aws_iam_server_certificate; kunci bocor di repo. |
+| SAST-28 | `hardcoded-jwt-secret` | `lib/insecurity.ts:54` | WARNING | A07:2021 |  TP | Secret/key hardcoded di lib/insecurity.ts (HMAC pa4qacea.. & RSA privateKey utk jwt.sign); challenge disengaja. |
+| SAST-29 | `express-res-sendfile` | `routes/fileServer.ts:32` | WARNING | A04:2021 |  TP | res.sendFile(path.resolve(ftp/, file)) hanya cek includes('/'); bypass via null-byte/traversal (Poison Null Byte). |
+| SAST-30 | `express-res-sendfile` | `routes/keyServer.ts:14` | WARNING | A04:2021 |  TP | res.sendFile(path.resolve(encryptionkeys/, file)) tanpa allowlist; bisa unduh kunci JWT. |
+| SAST-31 | `express-res-sendfile` | `routes/logfileServer.ts:14` | WARNING | A04:2021 |  TP | res.sendFile(path.resolve(logs/, file)) tanpa allowlist; bisa unduh log sensitif. |
+| SAST-32 | `express-sequelize-injection` | `routes/login.ts:34` | ERROR | A03:2021 |  TP | SQLi login klasik: email & hash(password) diinterpolasi ke SELECT ... WHERE; identitas Juice Shop. |
+| SAST-33 | `express-res-sendfile` | `routes/quarantineServer.ts:14` | WARNING | A04:2021 |  TP | res.sendFile(path.resolve(ftp/quarantine/, file)) hanya cek slash; path traversal. |
+| SAST-34 | `express-open-redirect` | `routes/redirect.ts:18` | WARNING | A01:2021 |  TP | res.redirect(toUrl) dgn cek startsWith(allowlist) yg bisa di-bypass (prefix attack). |
+| SAST-35 | `express-sequelize-injection` | `routes/search.ts:23` | ERROR | A03:2021 |  TP | SQLi search: criteria diinterpolasi ke SELECT ... LIKE; identitas unionSqlInjection/dbSchema challenge. |
+| SAST-36 | `code-string-concat` | `routes/userProfile.ts:65` | ERROR | A03:2021 |  TP | eval(code) dari username (SSTI): eksekusi kode server-side langsung, kritis. |
+| SAST-37 | `express-check-directory-listing` | `server.ts:268` | WARNING | A05:2021 |  TP | serveIndex aktif di /infrastructure; directory listing disengaja utk challenge. |
+| SAST-38 | `express-check-directory-listing` | `server.ts:288` | WARNING | A05:2021 |  TP | serveIndex aktif di /ftp; directory listing disengaja utk directoryListingChallenge. |
+| SAST-39 | `express-check-directory-listing` | `server.ts:292` | WARNING | A05:2021 |  TP | serveIndex aktif di /.well-known; directory listing membuka enumerasi. |
+| SAST-40 | `express-check-directory-listing` | `server.ts:296` | WARNING | A05:2021 |  TP | serveIndex aktif di /encryptionkeys; listing + serveKeyFiles = kunci bocor. |
+| SAST-41 | `express-check-directory-listing` | `server.ts:300` | WARNING | A05:2021 |  TP | serveIndex aktif di /support/logs; listing + serveLogFiles utk accessLogDisclosureChallenge. |
+| SAST-42 | `aws-subnet-has-public-ip-address` | `terraform/networking.tf:18` | WARNING | A01:2021 |  TP | map_public_ip_on_launch=true di terraform/ (duplikat infra); sama spt SAST-26. |
+| SAST-43 | `insecure-load-balancer-tls-version` | `terraform/networking.tf:160` | WARNING | A02:2021 |  TP | Listener HTTP + private key hardcoded di terraform/ (duplikat); sama spt SAST-27. |

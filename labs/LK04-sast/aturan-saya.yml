@@ -1,0 +1,12 @@
+rules:
+  - id: deteksi-raw-query-sequelize
+    patterns:
+      - pattern-either:
+        - pattern: sequelize.query(...)
+        - pattern: $DB.query(...)
+    message: "Hati-hati: Penggunaan raw SQL query berpotensi memicu SQL Injection (SQLi) jika input tidak di-bind menggunakan parameterized query/prepared statements."
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      owasp: "A03:2021 - Injection"
+      cwe: "CWE-89"
