@@ -1,0 +1,12 @@
+target    : http://host.docker.internal:3000
+jml alert : 6
+
+Risk    #inst  CWE   Alert
+Medium      5   693  Content Security Policy (CSP) Header Not Set
+Medium      5   264  Cross-Domain Misconfiguration
+Medium      1   311  HTTP Only Site
+Low         5   497  Timestamp Disclosure - Unix
+Info        5    -1  Modern Web Application
+Info        3     0  User Agent Fuzzer
+
+per risiko: {'Medium': 3, 'Low': 1, 'Info': 2}
