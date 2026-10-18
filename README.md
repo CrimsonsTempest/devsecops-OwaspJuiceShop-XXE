@@ -45,7 +45,7 @@ lebih dulu.
 
 Untuk menampilkan badge status, ganti `<nim>` pada tautan berikut lalu tempel di bagian atas README:
 ```
-![CI](https://github.com/Devsecops-Filkom-2026/devsecops-<nim>/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Devsecops-Filkom-2026/devsecops-245150200111024/actions/workflows/ci.yml/badge.svg)
 ![Security](https://github.com/Devsecops-Filkom-2026/devsecops-<nim>/actions/workflows/security.yml/badge.svg)
 ```
 
