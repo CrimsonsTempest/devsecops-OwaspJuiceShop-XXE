@@ -1,3 +1,4 @@
+![CI](https://github.com/Devsecops-Filkom-2026/devsecops-245150200111024/actions/workflows/ci.yml/badge.svg)
 # DevSecOps — Repo Tugas Mahasiswa
 
 Template repositori untuk mata kuliah DevSecOps (CIF60038). Repo ini di-provision menjadi
