@@ -185,5 +185,11 @@ melakukan sast pada owasp juice shop dan menemukan banyak kelemahan yang secara 
 ## Screencast (bila diwajibkan)
 - Tautan: <asciinema/loom/drive> — tampilkan watermark/NIM di layar.
 
+
+
+## Deklarasi Pengunaan AI
+
+ai digunakan dalam pembuatan tabel triage dan menentukan temuan prioritas berdasarkan hasil seua temuan yang ada.
+
 ---
 *Dikerjakan oleh Rafael Deven Ang (245150200111024) — WM ds-245150200111024*

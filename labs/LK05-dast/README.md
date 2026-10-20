@@ -228,5 +228,11 @@ dast pasif hanya membaca network https dan https, dan tidak mealkukan manipulasi
 tetapi sedikit perlu dipertanyakan pada dast active tidak banyak perbedaan dibanding dast pasif, bedanya hanya menemukan HTTP Only Site sebagai vulnerability baru, tapi tidak menemukan kelemahan seperti injeksi,xss. dast active dilakukan lebih dari 1 kali menghasilkan hasil yang sama. 
 setelah mencari tau sedikit, saya mendapatkan infromasi bahwa dast active zap default tidak mampu melakukan rendering javascript dan hanya membaca html statis pada single page app seperti owasp juice shop.
 karena form login tidak pernah diraih oleh dast zap, maka celah injection yang seharusnya ada tidak ditemukan dast zap.
+
+## Deklarasi Pengunaan AI
+
+
+ai digunakan dalam pembuatan tabel tabel triage
+
 ---
 *Dikerjakan oleh Rafael Deven Ang (245150200111024) — WM ds-245150200111024*

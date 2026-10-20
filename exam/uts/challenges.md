@@ -603,3 +603,8 @@ if (!allowed.includes(host)) {
 ```
 
 ![alt text](bukti/27-Allowlist-Bypass.png)
+
+
+## Deklarasi Penggunaan AI.
+
+ai dgunakan disini untuk membuat perbaikan tingkat kode, bagian kodenya.

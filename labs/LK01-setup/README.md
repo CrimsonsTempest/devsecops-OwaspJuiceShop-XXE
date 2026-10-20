@@ -22,6 +22,8 @@
 
 melakukan buat docker container dengan code yang ditulis sendiri, sedikit maslaah karena guidenya ditujukan untuk terminal linux sehingga seidkit masalah di terminal windows - powershell didalam vscode, sehingga butuh bantuan tool AI
 
+
+## Deklarasi Pengunaan AI
 - Tool  : Gemini dan Copilot
 - Bagian: untuk menjelaskan dan fix error, 
 1. error tidak bisa pull nginx pakai data seluler

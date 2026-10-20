@@ -24,6 +24,8 @@
 
 melakukan hosting juice shop, yang secara sengaja vulnerable, disini kita pakai sambil buka devtools untuk cari api endpoint, dan catat kelemahan kelemahannya, lalu kalsidikasikan owasp beserta detail endpoint
 
+
+## Deklarasi Pengunaan AI
 - Tool  : Gemini 
 - Bagian: untuk membantu membentuk format dan klasifikasi owasp dari deksrpsi 1 kaliat kelemahan endpoint n
 

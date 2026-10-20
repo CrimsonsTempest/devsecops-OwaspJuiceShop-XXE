@@ -68,5 +68,7 @@ berhasil melakukan setup CI berbentuk build test dimana ci akan melakukan cek te
 
 refleksi: lakukan pengecekan kecocokan environtment dan script sebelum mengeksekusi. bash tidak native di windows sehingga kurang efektif untuk dicoba meskipun sudah set shell bash.
 
+
+
 ---
 *Dikerjakan oleh Rafael Deven Ang (245150200111024) — WM ds-245150200111024*

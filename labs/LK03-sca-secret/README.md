@@ -179,7 +179,9 @@ belajar bahwa kadang app yang kita buat perlu menggunakan external libraries unt
 selanjutnya juga belajar bahwa banyak tool yang dapat digunakan untuk menemukan kesalahan dalam suatu system seperti trivy dan gitleak, alat ini dapat anda gunakan untuk emngamankan sistem anda, tapi juga dapat digunakan oleh bad actors untuk menemukan celah dalam sistem anda jika diberikan kesempatan untuk melakukan scanning, olah karena itu , anda harus menjadi ornag pertama yang tau kelemahan sistem anda agar dapat di patch sebelum bad actors memanfaatkan itu dan menjadikan zero day exploit
 
 
+# Deklarasi Pengunaan AI
 
+ai digunakan dalam pembuatan tabel triage 
 
 ---
 *Dikerjakan oleh Rafael Deven Ang (245150200111024) — WM ds-245150200111024*
