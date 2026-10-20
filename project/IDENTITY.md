@@ -52,11 +52,6 @@ LK-06
 - Tool  : LLM
 - Bagian: ai digunakan dalam pembuatan bagian imitigasi dalam poc, serta membantu membuat tabel mitigasi dalam bagian mitigasi inti
 
-LK-07
-
-- Tool  : LLM
-- Bagian: ai digunakan dalam pembuatan tabel triage dan menentukan temuan prioritas berdasarkan hasil seua temuan yang ada.
-
 Vulnerability Assesment
 
 - Tool  : LLM
