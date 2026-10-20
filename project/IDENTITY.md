@@ -25,6 +25,45 @@ LK-01
 1. error tidak bisa pull nginx pakai data seluler
 2. error tidak bisa refrensi path tanpa bracket di $PWD, harusnya ${PWD}
 
+LK-02
 
+
+- Tool  : Gemini 
+- Bagian: untuk membantu membentuk format dan klasifikasi owasp dari deksrpsi 1 kaliat kelemahan endpoint n
+
+LK-03
+
+- Tool  : LLM
+- Bagian: ai digunakan dalam pembuatan tabel triage 
+
+
+LK-04
+
+- Tool  : LLM
+- Bagian: ai digunakan dalam pembuatan tabel triage dan menentukan temuan prioritas berdasarkan hasil seua temuan yang ada.
+
+LK-05
+
+- Tool  : LLM
+- Bagian: ai digunakan dalam pembuatan tabel tabel triage
+
+LK-06
+
+- Tool  : LLM
+- Bagian: ai digunakan dalam pembuatan bagian imitigasi dalam poc, serta membantu membuat tabel mitigasi dalam bagian mitigasi inti
+
+LK-07
+
+- Tool  : LLM
+- Bagian: ai digunakan dalam pembuatan tabel triage dan menentukan temuan prioritas berdasarkan hasil seua temuan yang ada.
+
+Vulnerability Assesment
+
+- Tool  : LLM
+- Bagian: Ai digunakan untuk membangun Vulnerability Assesment, untuk ekstraksi informasi dari lk lk yang sudah ditulis sebelumnya.
+
+Risk Register
+- Tool  : LLM
+- Bagian: Ai digunakan untuk membantu membangun risk register berdasarkan hasil penemuan lk lk sebelumnya.
 ---
 *Watermark: ds-245150200111024 — Rafael Deven Ang (245150200111024)*
