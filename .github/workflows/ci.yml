@@ -1,6 +1,6 @@
 name: CI
 on:
-  pull_request:
+  push:
     paths-ignore: [ '**.md', 'labs/**', 'project/**', 'docs/**' ]
   workflow_dispatch:          # bisa dijalankan manual dari tab Actions
 

@@ -60,5 +60,12 @@ Vulnerability Assesment
 Risk Register
 - Tool  : LLM
 - Bagian: Ai digunakan untuk membantu membangun risk register berdasarkan hasil penemuan lk lk sebelumnya.
+
+
+LK-08 readme dan 01-proposal
+
+- Tool  : LLM gemini, chatgpt
+- Bagian: ai digunakan dalam pembuatan payload, dan membantu pemahaman bagaimana payload bekerja ,exploit apa yang dimanfaatkan, dan konsep dasar fixnya bagaimana, tidak dipakai untuk menulis langsung laporan
+
 ---
 *Watermark: ds-245150200111024 — Rafael Deven Ang (245150200111024)*
