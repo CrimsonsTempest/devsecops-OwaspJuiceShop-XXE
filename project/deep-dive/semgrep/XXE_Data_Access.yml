@@ -1,0 +1,6 @@
+rules:
+  - id: ds-245150200111024-XXE_Data_Access
+    message: "Pola kerentanan A05 Security Misconfiguration — ds-245150200111024"
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-regex: (?s)(XML_PARSE_NOENT.*XML_PARSE_DTDLOAD|XML_PARSE_DTDLOAD.*XML_PARSE_NOENT)
