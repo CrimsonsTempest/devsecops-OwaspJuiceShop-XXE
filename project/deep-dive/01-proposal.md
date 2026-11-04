@@ -70,16 +70,16 @@ crimson@Crimson:/mnt/c/Users/rafae$  curl -s "http://localhost:3000/api/Challeng
 
 
 ## Dugaan lokasi kode
-- `app\routes\fileUpload.ts:80` — handleXmlUpload/fileUpload, karena di method tersebut file xml di handle, dan di line 80 xml diparse. ditrace berdasarkan kata kunci xxeFileDisclosureChallenge menggunakan fitur search di vscode.
+- `app\lib\xml.ts:35, app\lib\xml.ts:21` — parseXmlString/fileUpload, karena di line tersebut file xml di handle dengan configurasi libxml2.ParseOption.XML_PARSE_NOENT dan libxml2.ParseOption.XML_PARSE_DTDLOAD , yang menyebabkan external entity dapat di load , dan dapat di substitusi ke dalam response. selain itu xml parser juga dibuka aksesnya pada line 21, sehingga dapat melakukan load external entity dari file lokal.ditrace berdasarkan kata kunci xxeFileDisclosureChallenge menggunakan fitur search di vscode, sampai ke file fileupload.ts, yang menggunakan method dari xml.ts.
 
 
 
 ## Rencana deep dive (CB2)
 - Pertanyaan yang ingin dijawab: <mis. mengapa filter X bisa dilewati?>
 
-hal ini karena xml langung parse input user yang tidak di sanitasi , dimana secara default xml parser diperbolehkan untuk Entity Resulution , dimana bisa mengambil file:///etc/passwd , ketika xml meminta di <!ENTITY xxe SYSTEM "file:///etc/passwd">
+hal ini karena xml langung parse input user yang tidak di sanitasi , dimana juga config xml parser diperbolehkan untuk Entity Resulution , dimana bisa mengambil file:///etc/passwd , ketika xml meminta di <!ENTITY xxe SYSTEM "file:///etc/passwd">. pesan error juga dikembalikan ke user dalam bentuk xmlstring dalam http response, ini juga menjadi jembatan attacker mendapatkan informasi tadi. 
 
-oleh karena itu kita perlu mematikan fitur Entity Resolution 
+oleh karena itu kita perlu mematikan fitur Entity Resolution, dan melakukan validasi tipe file di back end, agar user tidak dapat melakukan upload file xml dengan front end tampering. juga melakukan abstraksi pesan error agar end user tidak dapat menetahui detail error, sebagai bentuk security through obscurity.
 
 ---
 Dikerjakan oleh Rafael Deven Ang (245150200111024) — WM ds-245150200111024
