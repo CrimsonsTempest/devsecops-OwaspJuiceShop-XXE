@@ -21,7 +21,7 @@ curl --path-as-is -i -s -k -X POST \
 
     #hapus content length yang bermasalah dari burp suit copy
 
-
+echo "=============================STATUS============================="
 solved=$(curl -s "$BASE/api/Challenges/?key=xxeFileDisclosureChallenge" | grep -o '"solved":[a-z]*')
 echo "$solved"
 # exit 0 bila masih rentan (solved:true), exit 1 bila sudah aman
