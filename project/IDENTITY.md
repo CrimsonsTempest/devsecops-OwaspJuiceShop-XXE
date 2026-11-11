@@ -73,6 +73,10 @@ CB2_Deep-Dive-Analisis
 - Tool  : LLM nvidia nemotron, beam
 - Bagian: ai digunakan dalam modifikasi script curl  ( awalnya didapat dari burp suite ato generate dari http request ) agar tidak include content length. juga dipakai untuk membuat variasi python. ai juga digunakan untuk membantu membuat tabel source sink (dengan parafrase). ai juga digunakan untuk membuat pattern semgrep fleksibel, sehingga dapat mendeteksi allow dtd dan allow entity substution dari bentuk yang pasti (pattern di file xml) ke dalam bentuk yang lebih fleksibel dimana urutan allow nya tidak pengaruh, hal ini untuk mencegah penghindaran dari semgrep dengan cara di ubah urutan allownya. 
 
+CB3
+
+- Tool  : LLM nvidia nemotron,claude
+- Bagian: claude digunakan untuk membuat kode test xxe.  nemotron digunakan untuk membantu mencari alternatif agar internal entitty tetap bisa di resolve, mengubah saran perbaikan dari lk agar tetap menggunakan noent, tapi emnambahkan no xxe.
 
 ---
 *Watermark: ds-245150200111024 — Rafael Deven Ang (245150200111024)*
