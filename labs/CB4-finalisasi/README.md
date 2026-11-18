@@ -1,10 +1,8 @@
-# <Kode LK> — <Judul>
 
-> Salin folder ini menjadi `labs/LKxx-...>/` dan isi. Sertakan watermark & refleksi.
 
 - Nama / NIM : Rafael Deven Ang (245150200111024)
 - Watermark  : ds-245150200111024
-- Minggu     : 11
+- Minggu     : 13
 
 
 
