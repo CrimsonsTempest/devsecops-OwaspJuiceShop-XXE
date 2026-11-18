@@ -78,5 +78,11 @@ CB3
 - Tool  : LLM nvidia nemotron,claude
 - Bagian: claude digunakan untuk membuat kode test xxe.  nemotron digunakan untuk membantu mencari alternatif agar internal entitty tetap bisa di resolve, mengubah saran perbaikan dari lk agar tetap menggunakan noent, tapi emnambahkan no xxe.
 
+CB4
+
+- Tool : LLM Gemini
+- Bagian : analisis sbom untuk final.md
+
+
 ---
 *Watermark: ds-245150200111024 — Rafael Deven Ang (245150200111024)*
