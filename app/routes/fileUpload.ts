@@ -76,6 +76,20 @@ async function handleXmlUpload ({ file }: Request, res: Response, next: NextFunc
   challengeUtils.solveIf(challenges.deprecatedInterfaceChallenge, () => { return true })
   if (((file?.buffer) != null) && utils.isChallengeEnabled(challenges.deprecatedInterfaceChallenge)) { // XXE attacks in Docker/Heroku containers regularly cause "segfault" crashes
     const data = file.buffer.toString()
+
+
+  //logging exploit attempts for XXE data access
+    if (/<!DOCTYPE|<!ENTITY/i.test(data)) {
+  console.log(JSON.stringify({
+    ts: new Date().toISOString(),
+    event: 'exploit_attempt',
+    rule: 'xxe-data-access',
+    ip: res.req.ip ?? res.req.socket?.remoteAddress ?? 'unknown',
+    wm: 'ds-245150200111024'
+  }))
+}
+
+
     try {
       const xmlString = await parseXmlString(data)
       challengeUtils.solveIf(challenges.xxeFileDisclosureChallenge, () => { return (utils.matchesEtcPasswdFile(xmlString) || utils.matchesSystemIniFile(xmlString)) })

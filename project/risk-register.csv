@@ -1,28 +1,32 @@
-id,judul,kategori_owasp,cwe,severity,likelihood,impact,bukti,rekomendasi,status
-VA-01,Secret aktif di worktree (126 temuan Gitleaks: AWS key GCP SA key Stripe PAT DB string),A07,CWE-798,Critical,High,High,labs/LK03-sca-secret/gitleaks-worktree.json,Rotasi & invalidasi semua kredensial bocor; pindah ke secret store (env/Secret Manager); bersihkan worktree; aktifkan gate gitleaks di pre-commit & CI,open
-VA-02,Private key & secret di histori Git (1276 temuan Gitleaks),A02,CWE-798,Critical,High,High,labs/LK03-sca-secret/gitleaks-history.json,Rotasi kunci kriptografi; bersihkan history dengan git-filter-repo/BFG; evaluasi ulang token yang pernah ter-commit; tambah gitleaks ke pipeline,open
-VA-03,SQL Injection pada login (bypass autentikasi jadi admin),A03,CWE-89,High,High,High,labs/LK06-exploit/bukti/sqli-login.png;labs/LK06-exploit/bukti/sqli-login.txt,Parameterized query/prepared statement; validasi input allowlist; jangan tampilkan error SQL; akun DB hak minimal,open
-VA-04,SQL Injection union-based pada REST products search (dump email & hash password user),A03,CWE-89,High,High,High,labs/LK06-exploit/bukti/sqli-union.txt;labs/LK04-sast/output-triage.md,Parameterized query/prepared statement; ORM tanpa raw query dari input; validasi input allowlist,open
-VA-05,DOM XSS pada search bar (eksekusi JS penyerang),A03,CWE-79,High,High,High,labs/LK06-exploit/bukti/xss-dom.png,Output encoding sesuai konteks; sanitasi input user; terapkan CSP; cookie HttpOnly+Secure,open
-VA-06,Server-Side Template Injection via eval() pada routes/userProfile.ts (SAST-36) berpotensi RCE,A03,CWE-94,High,High,High,labs/LK04-sast/output-triage.md,Hapus eval() atas input user; gunakan template engine aman dengan sandbox; validasi & encoding input,open
-VA-07,JWT secret & private key hardcoded di lib/insecurity.ts (SAST-28) - token bisa dipalsukan,A07,CWE-798,High,High,High,labs/LK04-sast/output-triage.md;labs/LK03-sca-secret/gitleaks-worktree.json,Ambil secret dari environment/secret store; rotasi key; jangan commit secret ke repo,open
-VA-08,Dependensi crypto-js 3.3.0 lemah (CVE-2023-46233 PBKDF2 & CVE-2026-71851),A06,CWE-916,Critical,Medium,High,labs/LK03-sca-secret/trivy-fs.json,Upgrade crypto-js ke >=4.2.0; migrasi hash password yang terdampak; SCA gate CRITICAL di pipeline,open
-VA-09,Prototype pollution pada lodash 2.4.2 (CVE-2019-10744),A06,CWE-1321,Critical,Medium,High,labs/LK03-sca-secret/trivy-fs.json,Upgrade lodash ke >=4.17.12; rescan dependency setelah perbaikan,open
-VA-10,Command injection pada dependensi marsdb 0.6.11 (GHSA-5mrr-rgp6-x4gr - tanpa fix resmi),A06,CWE-78,Critical,Medium,High,labs/LK03-sca-secret/trivy-fs.json,Ganti dependency (unfixed) dengan alternatif aman atau fork+patch; batasi eksekusi query berbasis input,open
-VA-11,Ekstraksi arsip tak aman pada tar 6.2.1 (gzip bomb & arbitrary file write),A06,CWE-409,Critical,Medium,High,labs/LK03-sca-secret/trivy-fs.json,Upgrade tar ke >=7.5.19; batasi maxReadSize; validasi arsip sebelum ekstraksi,open
-VA-12,Arbitrary file read/write pada decompress 4.2.1 (CVE-2026-53486 - tanpa fix resmi),A06,CWE-22,Critical,Medium,High,labs/LK03-sca-secret/trivy-fs.json,Ganti dependency; sanitasi input file archive; terapkan allowlist path tujuan ekstraksi,open
-VA-13,Verifikasi algoritma JWT lemah pada express-jwt 0.1.3 (CVE-2020-15084) - auth bypass,A06,CWE-347,High,Medium,High,labs/LK03-sca-secret/trivy-fs.json,Upgrade express-jwt ke >=6.0.0; tetapkan whitelist algorithms; audit konfigurasi JWT,open
-VA-14,Path traversal pada res.sendFile (routes/fileServer.ts dst) - package.json.bak terunduh via /ftp,A04,CWE-22,High,Medium,High,labs/LK04-sast/output-triage.md;labs/LK03-sca-secret/package.json.bak,Allowlist nama file; resolve path & verifikasi prefix root; cegah bypass null-byte,open
-VA-15,Directory listing aktif pada direktori privat (/ftp /.well-known /encryptionkeys /support/logs),A05,CWE-548,High,Medium,High,labs/LK04-sast/output-triage.md,Nonaktifkan serveIndex; batasi akses file dengan allowlist; jangan ekspos kunci & log,open
-VA-16,Private key RSA hardcoded & listener HTTP di infrastructure/terraform (SAST-27),A02,CWE-321,High,Medium,High,labs/LK04-sast/output-triage.md,Pindahkan kunci ke secret store & rotasi; paksa TLS pada listener load balancer,open
-VA-17,Pipe curl ke shell tanpa verifikasi integritas di CI (.github/workflows/ci.yml - SAST-02),A03,CWE-494,High,Medium,High,labs/LK04-sast/output-triage.md,Verifikasi checksum/signature artefak; hindari pola curl|sh; pin versi tool yang diunduh,open
-VA-18,Shell injection via ${{ github.ref_name }} di GitHub Actions (SAST-09..13),A03,CWE-78,High,Medium,High,labs/LK04-sast/output-triage.md,Pindahkan ekspresi ke context env lalu quote; validasi nama ref; hindari interpolasi langsung ke run:,open
-VA-21,GitHub Actions menggunakan mutable tag/branch (risiko repoint owner - SAST-01..08),A08,CWE-829,Medium,High,Medium,labs/LK04-sast/output-triage.md,Pin setiap action ke commit SHA dengan komentar versi; hindari tag major & branch main,open
-VA-22,Content Security Policy header tidak diatur (ZAP CWE-693),A05,CWE-693,Medium,High,Medium,labs/LK05-dast/zap-active.json;labs/LK05-dast/extract-dast-active.txt,Terapkan CSP ketat dengan nonce/allowlist; audit sumber eksternal; pasangkan dengan perbaikan XSS,open
-VA-23,Aplikasi hanya tersedia via HTTP tanpa TLS (ZAP HTTP Only Site),A02,CWE-311,Medium,High,Medium,labs/LK05-dast/zap-active.json,Aktifkan HTTPS/TLS; redirect HTTP ke HTTPS; terapkan HSTS,open
-VA-19,Paket OS libssl3t64 usang pada base image Debian (IMG-01),A06,CWE-1104,High,Medium,Medium,labs/LK03-sca-secret/trivy-image.json,Perbarui base image ke versi yang sudah patch; rebuild & rescan image sebelum rilis,open
-VA-20,Dependensi usang lain (multer; jsonwebtoken; moment; minimatch) - total 48 temuan trivy-fs (40 HIGH 8 CRITICAL),A06,CWE-1104,High,Medium,Medium,labs/LK03-sca-secret/trivy-fs.json,Upgrade bertahap ke versi fixed; aktifkan SCA gate HIGH/CRITICAL di pipeline; jaga SBOM,open
-VA-24,CORS Access-Control-Allow-Origin wildcard - kebijakan CORS terlalu longgar (ZAP CWE-264),A05,CWE-264,Medium,Medium,Medium,labs/LK05-dast/zap-active.json,Batasi origin ke allowlist; jangan refleksikan origin sembarangan; validasi credential mode,open
-VA-25,Open redirect pada routes/redirect.ts - allowlist bisa di-bypass via prefix attack (SAST-34),A01,CWE-601,Medium,Medium,Medium,labs/LK04-sast/output-triage.md,Allowlist tujuan redirect berbasis host penuh; tolak URL relatif & protocol-relative,open
-VA-26,DoS via banyak header WebSocket pada ws 7.4.6 (CVE-2024-37890),A06,CWE-770,High,Low,Medium,labs/LK03-sca-secret/trivy-fs.json,Upgrade ws ke >=8.17.1; atur opsi maxHeaderSize pada server WebSocket,open
-VA-27,Timestamp Unix terekspos pada response (ZAP Low),A01,CWE-497,Low,Low,Low,labs/LK05-dast/extract-dast-active.txt,Sembunyikan metadata non-esensial pada response; minimalisasi informasi yang dibocorkan,open
+id,judul,owasp,cwe,cvss_vector,cvss_before,cvss_after,status,keputusan
+VA-01,XXE Data Access pada unggah keluhan XML (routes/fileUpload.ts & lib/xml.ts),A05,CWE-611,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N,7.5,0.0,fixed,mitigated
+VA-02,Content Security Policy (CSP) header belum diatur (ZAP 10038),A05,CWE-693,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N,5.3,5.3,open,accepted
+VA-03,CORS Access-Control-Allow-Origin wildcard terlalu longgar (ZAP 10098),A05,CWE-264,CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N,4.3,4.3,open,accepted
+VA-04,Header COEP dan COOP tidak diatur atau tidak valid (ZAP 90004),A05,CWE-693,CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N,3.1,3.1,open,accepted
+VA-05,Penggunaan fungsi JS bypassSecurityTrustHtml di frontend Angular (ZAP 10110),A03,CWE-749,CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N,3.1,3.1,open,accepted
+VA-06,Header Feature-Policy usang digunakan menggantikan Permissions-Policy (ZAP 10063),A05,CWE-16,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N,3.7,3.7,open,accepted
+VA-07,Secret aktif di worktree (126 temuan Gitleaks: AWS GCP Stripe DB string),A07,CWE-798,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,9.8,9.8,open,accepted
+VA-08,Private key dan secret di histori Git (1276 temuan Gitleaks),A02,CWE-798,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N,7.4,7.4,open,accepted
+VA-09,SQL Injection pada login (bypass autentikasi menjadi admin),A03,CWE-89,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,9.8,9.8,open,accepted
+VA-10,SQL Injection union-based pada REST products search (dump email & hash user),A03,CWE-89,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N,7.5,7.5,open,accepted
+VA-11,DOM XSS pada search bar (eksekusi JavaScript penyerang),A03,CWE-79,CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N,6.1,6.1,open,accepted
+VA-12,Server-Side Template Injection via eval() pada routes/userProfile.ts (SAST-36),A03,CWE-94,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,9.8,9.8,open,accepted
+VA-13,JWT secret dan private key hardcoded di lib/insecurity.ts (SAST-28),A07,CWE-798,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N,7.4,7.4,open,accepted
+VA-14,Dependensi crypto-js 3.3.0 lemah (CVE-2023-46233 & CVE-2026-71851),A06,CWE-916,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N,5.9,5.9,open,accepted
+VA-15,Prototype pollution pada lodash 2.4.2 (CVE-2019-10744),A06,CWE-1321,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H,6.5,6.5,open,accepted
+VA-16,Command injection pada dependensi marsdb 0.6.11 (GHSA-5mrr-rgp6-x4gr unfixed),A06,CWE-78,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H,8.1,8.1,open,accepted
+VA-17,Ekstraksi arsip tak aman pada tar 6.2.1 (gzip bomb & arbitrary file write),A06,CWE-409,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H,7.4,7.4,open,accepted
+VA-18,Arbitrary file read/write pada decompress 4.2.1 (CVE-2026-53486 unfixed),A06,CWE-22,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N,7.4,7.4,open,accepted
+VA-19,Verifikasi algoritma JWT lemah pada express-jwt 0.1.3 (CVE-2020-15084),A06,CWE-347,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N,7.4,7.4,open,accepted
+VA-20,Path traversal pada res.sendFile di routes/fileServer.ts (unduh .bak via /ftp),A04,CWE-22,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N,7.5,7.5,open,accepted
+VA-21,Directory listing aktif pada direktori privat (/ftp /.well-known /encryptionkeys),A05,CWE-548,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N,7.5,7.5,open,accepted
+VA-22,Private key RSA hardcoded dan listener HTTP di infrastructure/terraform (SAST-27),A02,CWE-321,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N,5.9,5.9,open,accepted
+VA-23,Pipe curl ke shell tanpa verifikasi integritas di CI (SAST-02),A03,CWE-494,CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H,6.6,6.6,open,accepted
+VA-24,Shell injection via github.ref_name di GitHub Actions (SAST-09..13),A03,CWE-78,CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H,6.6,6.6,open,accepted
+VA-25,GitHub Actions menggunakan mutable tag/branch berisiko repoint (SAST-01..08),A08,CWE-829,CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:N,4.4,4.4,open,accepted
+VA-26,Aplikasi hanya tersedia via HTTP tanpa TLS (ZAP HTTP Only Site),A02,CWE-311,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N,5.9,5.9,open,accepted
+VA-27,Paket OS libssl3t64 usang pada base image Debian (Trivy IMG-01),A06,CWE-1104,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H,5.9,5.9,open,accepted
+VA-28,Dependensi Node.js usang lainnya (40 HIGH/CRITICAL pada Trivy image/fs),A06,CWE-1104,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H,8.1,8.1,open,accepted
+VA-29,Open redirect pada routes/redirect.ts via prefix attack (SAST-34),A01,CWE-601,CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N,5.4,5.4,open,accepted
+VA-30,DoS via banyak header WebSocket pada ws 7.4.6 (CVE-2024-37890),A06,CWE-770,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H,7.5,7.5,open,accepted
+VA-31,Timestamp Unix terekspos pada response HTTP (ZAP Low),A01,CWE-497,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N,3.7,3.7,open,accepted
