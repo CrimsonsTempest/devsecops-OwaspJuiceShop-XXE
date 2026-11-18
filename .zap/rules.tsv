@@ -6,3 +6,10 @@
 10021	WARN		# X-Content-Type-Options Header Missing
 10020	WARN		# Missing Anti-clickjacking Header
 # Biarkan sisanya default (FAIL untuk risiko tinggi). Jangan mematikan semua alert.
+10109	IGNORE	(Modern Web Application: informasi, bukan kerentanan)
+10049	IGNORE	(Cache-Control pada aset publik/max-age=0: informasi, bukan kerentanan)
+10038	WARN	(CSP header belum diset: risiko sisa bawaan, dicatat di risk register)
+10098	WARN	(CORS Access-Control-Allow-Origin wildcard bawaan: risiko sisa, dicatat di risk register)
+90004	WARN	(Header COEP dan COOP belum diset: risiko sisa bawaan, dicatat di risk register)
+10110	WARN	(Penggunaan bypassSecurityTrustHtml bawaan frontend Angular: risiko sisa, dicatat di risk register)
+10063	WARN	(Header Feature-Policy usang bawaan server: risiko sisa, dicatat di risk register)
